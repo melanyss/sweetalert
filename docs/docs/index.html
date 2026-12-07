@@ -13,9 +13,19 @@
     <link href="https://fonts.googleapis.com/css?family=Lato:300,400,400i,700,700i" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Inconsolata" rel="stylesheet">
     <script src="/assets/sweetalert/sweetalert.min.js"></script>
+    <style>
+      .unmaintained-banner { position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; padding: 10px 15px; background: #333; color: #fff; font-size: 15px; text-align: center; }
+      .unmaintained-banner a { color: #fff; text-decoration: underline; }
+      body { padding-bottom: 60px; }
+    </style>
   </head>
 
   <body>
+
+    <div class="unmaintained-banner">
+      SweetAlert is no longer maintained.
+      <a href="https://github.com/t4t5/sweetalert#alternatives">See alternatives for new projects</a>.
+    </div>
 
     <header class="global-header">
       <div class="page-container">
@@ -31,10 +41,6 @@
 
             <li>
               <a href="/docs">Docs</a>
-            </li>
-
-            <li>
-              <a href="https://opencollective.com/SweetAlert#backers" target="_blank">Donate</a>
             </li>
 
             <li>
@@ -315,8 +321,8 @@ layout: docs
     <footer>
       <p>
         Hand-crafted with <span class="love-icon"></span> by
-        <a href="http://tristanedwards.me">
-          Tristan Edwards
+        <a href="https://t4t5.com">
+          T4T5
         </a>
         + 
         <a href="https://github.com/t4t5/sweetalert/graphs/contributors">

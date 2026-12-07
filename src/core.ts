@@ -1,6 +1,6 @@
 /*
  * SweetAlert
- * 2014-2017 – Tristan Edwards
+ * 2014-2017 – T4T5
  * https://github.com/t4t5/sweetalert
  */
 

@@ -8,22 +8,99 @@
   A beautiful replacement for JavaScript's "alert"
 </p>
 
+> [!WARNING]
+> **SweetAlert is no longer maintained.** It still works, but it won't get bug fixes or new features. For new projects, see [alternatives](#alternatives) below.
+
 <p align="center">
-  <a href="https://badge.fury.io/js/sweetalert"><img src="https://badge.fury.io/js/sweetalert.svg" alt="npm version" height="18"></a>
-  <a href="https://travis-ci.org/t4t5/sweetalert"><img src="https://travis-ci.org/t4t5/sweetalert.svg" alt="Build status" /></a>
-  <a href="https://www.npmjs.com/package/sweetalert">
-    <img src="https://img.shields.io/npm/dm/sweetalert.svg" />
-  </a>
-  <a href="https://github.com/t4t5/sweetalert/blob/master/LICENSE">
-    <img src="https://img.shields.io/github/license/t4t5/sweetalert.svg" />
-  </a> 
-  <a href="#backers" alt="sponsors on Open Collective"><img src="https://opencollective.com/SweetAlert/backers/badge.svg" /></a> <a href="#sponsors" alt="Sponsors on Open Collective"><img src="https://opencollective.com/SweetAlert/sponsors/badge.svg" /></a>
+  <a href="https://www.npmjs.com/package/sweetalert"><img src="https://img.shields.io/npm/v/sweetalert.svg" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/sweetalert"><img src="https://img.shields.io/npm/dm/sweetalert.svg" alt="npm downloads" /></a>
+  <a href="https://github.com/t4t5/sweetalert/blob/master/LICENSE.md"><img src="https://img.shields.io/github/license/t4t5/sweetalert.svg" alt="license" /></a>
 </p>
 
 <p align="center">
   <img alt="A success modal" src="https://raw.githubusercontent.com/t4t5/sweetalert/e3c2085473a0eb5a6b022e43eb22e746380bb955/assets/swal.gif">
 </p>
 
+## Alternatives
+
+When SweetAlert was made, the browser's own `alert()` and `confirm()` were ugly and couldn't be styled, and building an accessible modal by hand was hard. Browsers now have the [`<dialog>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog), which handles focus, the Escape key and the backdrop for you, and can be styled like any other element.
+
+### Plain HTML and CSS
+
+This gets you a SweetAlert-style confirmation with no library:
+
+```html
+<dialog id="confirm">
+  <form method="dialog">
+    <h2>Are you sure?</h2>
+    <p>Once deleted, you won't be able to recover this file.</p>
+    <div class="buttons">
+      <button value="cancel">Cancel</button>
+      <button value="ok" class="danger">Delete</button>
+    </div>
+  </form>
+</dialog>
+```
+
+```css
+dialog {
+  width: min(90vw, 420px);
+  padding: 32px 24px 24px;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.3);
+  text-align: center;
+  font-family: system-ui, sans-serif;
+  color: #333;
+  transition: opacity 0.2s, scale 0.2s;
+}
+@starting-style {
+  dialog[open] { opacity: 0; scale: 0.9; }
+}
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
+dialog h2 { margin: 0 0 8px; font-size: 22px; }
+dialog p { margin: 0 0 24px; color: #666; }
+dialog .buttons { display: flex; gap: 8px; justify-content: flex-end; }
+dialog button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: #efefef;
+  color: #555;
+}
+dialog button.danger { background: #e64942; color: white; }
+```
+
+```javascript
+function confirmDialog(dialog) {
+  dialog.returnValue = "";
+  dialog.showModal();
+  return new Promise((resolve) => {
+    dialog.addEventListener("close", () => resolve(dialog.returnValue === "ok"), { once: true });
+  });
+}
+
+if (await confirmDialog(document.getElementById("confirm"))) {
+  // Delete the file
+}
+```
+
+[`::backdrop`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::backdrop) styles the overlay behind the dialog, and [`@starting-style`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@starting-style) animates it in.
+
+### Component libraries
+
+If you'd rather use ready-made, well-designed components:
+
+- **React:** [shadcn/ui](https://ui.shadcn.com) has an [Alert Dialog](https://ui.shadcn.com/docs/components/alert-dialog) for confirmations and [Sonner](https://ui.shadcn.com/docs/components/sonner) for toast notifications.
+- **Vue:** [shadcn-vue](https://www.shadcn-vue.com/docs/components/alert-dialog)
+- **Svelte:** [shadcn-svelte](https://www.shadcn-svelte.com/docs/components/alert-dialog)
+- **Angular:** [Spartan](https://spartan.ng/components/alert-dialog)
+- **Any framework, or none:** [Web Awesome](https://webawesome.com/docs/components/dialog) has a `<wa-dialog>` web component, and [Pico CSS](https://picocss.com/docs/modal) styles plain `<dialog>` elements with no classes needed.
 
 ## Installation
 
@@ -176,45 +253,6 @@ swal(
 
 [Read more about integrating with React](https://sweetalert.js.org/guides/#using-react)
 
-## Contributing
-
-### If you're changing the core library:
-1. Make changes in the `src` folder.
-2. Preview changes by running `npm run docs`
-3. Submit pull request
-
-### If you're changing the documentation:
-1. Make changes in the `docs-src` folder.
-2. Preview changes by running `npm run docs`
-3. Run `npm run builddocs` to compile the changes to the `docs` folder
-4. Submit pull request
-
 ## Contributors
 
-This project exists thanks to all the people who contribute. [[Contribute](https://github.com/t4t5/sweetalert#contributing)].
-<a href="https://github.com/t4t5/sweetalert/graphs/contributors"><img src="https://opencollective.com/SweetAlert/contributors.svg?width=890&button=false" /></a>
-
-
-## Backers
-
-Thank you to all our backers! 🙏 [[Become a backer](https://opencollective.com/SweetAlert#backer)]
-
-<a href="https://opencollective.com/SweetAlert#backers" target="_blank"><img src="https://opencollective.com/SweetAlert/backers.svg?width=890"></a>
-
-
-## Sponsors
-
-Support this project by becoming a sponsor. Your logo will show up here with a link to your website. [[Become a sponsor](https://opencollective.com/SweetAlert#sponsor)]
-
-<a href="https://opencollective.com/SweetAlert/sponsor/0/website" target="_blank"><img src="https://opencollective.com/SweetAlert/sponsor/0/avatar.svg"></a>
-<a href="https://opencollective.com/SweetAlert/sponsor/1/website" target="_blank"><img src="https://opencollective.com/SweetAlert/sponsor/1/avatar.svg"></a>
-<a href="https://opencollective.com/SweetAlert/sponsor/2/website" target="_blank"><img src="https://opencollective.com/SweetAlert/sponsor/2/avatar.svg"></a>
-<a href="https://opencollective.com/SweetAlert/sponsor/3/website" target="_blank"><img src="https://opencollective.com/SweetAlert/sponsor/3/avatar.svg"></a>
-<a href="https://opencollective.com/SweetAlert/sponsor/4/website" target="_blank"><img src="https://opencollective.com/SweetAlert/sponsor/4/avatar.svg"></a>
-<a href="https://opencollective.com/SweetAlert/sponsor/5/website" target="_blank"><img src="https://opencollective.com/SweetAlert/sponsor/5/avatar.svg"></a>
-<a href="https://opencollective.com/SweetAlert/sponsor/6/website" target="_blank"><img src="https://opencollective.com/SweetAlert/sponsor/6/avatar.svg"></a>
-<a href="https://opencollective.com/SweetAlert/sponsor/7/website" target="_blank"><img src="https://opencollective.com/SweetAlert/sponsor/7/avatar.svg"></a>
-<a href="https://opencollective.com/SweetAlert/sponsor/8/website" target="_blank"><img src="https://opencollective.com/SweetAlert/sponsor/8/avatar.svg"></a>
-<a href="https://opencollective.com/SweetAlert/sponsor/9/website" target="_blank"><img src="https://opencollective.com/SweetAlert/sponsor/9/avatar.svg"></a>
-
-
+Thanks to [everyone who contributed](https://github.com/t4t5/sweetalert/graphs/contributors) to SweetAlert.

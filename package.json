@@ -23,7 +23,7 @@
     "modal",
     "popup"
   ],
-  "author": "Tristan Edwards <tristan.edwards@me.com> (https://tristanedwards.me)",
+  "author": "T4T5 (https://t4t5.com)",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/t4t5/sweetalert/issues"
@@ -100,9 +100,5 @@
   "dependencies": {
     "es6-object-assign": "^1.1.0",
     "promise-polyfill": "^6.0.2"
-  },
-  "collective": {
-    "type": "opencollective",
-    "url": "https://opencollective.com/SweetAlert"
   }
 }
